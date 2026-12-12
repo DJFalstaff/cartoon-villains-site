@@ -1,2 +1,2 @@
 # cartoon-villains-site
-cartoonvillains.com
+cartoon-villains.com

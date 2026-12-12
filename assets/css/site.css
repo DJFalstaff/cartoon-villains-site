@@ -1,0 +1,235 @@
+/* Cartoon Villains — site additions (loaded after theme.css). */
+
+/* ---------- Find A Game ---------- */
+
+.game-schedule .intro p {
+    color: #d0d0d0;
+}
+
+.game-schedule .intro h2 + p {
+    margin-top: 18px;
+}
+
+/* The theme purple is too dark on black: use a lighter tint for text links. */
+.game-schedule .intro a,
+.new-players a:not(.btn) {
+    color: #b39cff;
+    text-decoration: underline;
+}
+
+.game-schedule .intro a:hover,
+.new-players a:not(.btn):hover {
+    color: #ffffff;
+}
+
+.game-schedule .items .item {
+    margin-bottom: 30px;
+}
+
+.game-slot {
+    background-color: #1b1b1b;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-slot-image {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+.game-slot-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform .4s ease-out;
+}
+
+.game-slot-image:hover img,
+.game-slot-image:focus img {
+    transform: scale(1.03);
+}
+
+/* Day and time sit on the picture as real text, not painted into it. */
+.game-slot-when {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 22px 24px 60px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0));
+    text-align: left;
+    pointer-events: none;
+}
+
+.game-slot-day,
+.game-slot-time {
+    display: block;
+    color: #e6cf9a;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    line-height: 1.2;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .8);
+}
+
+.game-slot-day {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.game-slot-time {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+.game-slot-info {
+    padding: 20px 24px 26px;
+    text-align: center;
+    flex: 1;
+}
+
+.game-slot-info h3 {
+    color: #f5f5f5;
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+}
+
+.game-slot-info p {
+    color: #bdbdbd;
+    margin: 0 0 18px;
+}
+
+.game-slot-info .btn {
+    display: inline-flex;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.game-schedule a.game-schedule-more {
+    display: inline-block;
+    margin-top: 10px;
+    color: #b39cff;
+    text-decoration: underline;
+}
+
+.game-schedule a.game-schedule-more:hover {
+    color: #ffffff;
+}
+
+/* ---------- Footer tags: labels, not links ---------- */
+
+.footer .badge.tag {
+    cursor: default;
+}
+
+/* ---------- New Players page ---------- */
+
+.new-players {
+    padding-top: 160px;
+    padding-bottom: 100px;
+    background-color: #111111;
+}
+
+.new-players h1 {
+    color: #f5f5f5;
+}
+
+.new-players .lead {
+    color: #d0d0d0;
+    max-width: 720px;
+    margin: 0 auto 40px;
+}
+
+.checklist {
+    list-style: none;
+    counter-reset: step;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.checklist li {
+    counter-increment: step;
+    position: relative;
+    background-color: #1b1b1b;
+    border-radius: 4px;
+    padding: 22px 24px 22px 84px;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.checklist li::before {
+    content: counter(step);
+    position: absolute;
+    left: 24px;
+    top: 22px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    line-height: 40px;
+    text-align: center;
+}
+
+.checklist h2 {
+    font-size: 1.2rem;
+    color: #f5f5f5;
+    margin: 0 0 6px;
+}
+
+.checklist p {
+    color: #c8c8c8;
+    margin: 0;
+}
+
+.checklist p + p {
+    margin-top: 8px;
+}
+
+.checklist code {
+    color: #e6cf9a;
+    background: rgba(255, 255, 255, .08);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 1em;
+}
+
+.new-players-after {
+    color: #d0d0d0;
+    max-width: 760px;
+    margin: 40px auto 0;
+}
+
+/* ---------- 404 ---------- */
+
+.not-found {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    padding-top: 140px;
+    padding-bottom: 80px;
+    background-color: #111111;
+}
+
+.not-found h1 {
+    color: #f5f5f5;
+}
+
+.not-found p {
+    color: #d0d0d0;
+}
+
+.not-found .btn {
+    display: inline-flex;
+    margin-left: auto;
+    margin-right: auto;
+}
