@@ -120,8 +120,9 @@ h1 { font-size: clamp(40px, 5vw, 72px); }
 .foot .copyright { grid-column: 1 / -1; color: var(--dim); font-size: 15px; }
 
 /* back to top: starts a screen and a half down, then stays in the corner; no script */
-.up { position: absolute; z-index: 4; top: min(150vh, 100%); bottom: 0; right: 12px; width: 60px; overflow: clip; pointer-events: none; }
-.up a { position: sticky; top: calc(100vh - 66px); top: calc(100dvh - 66px); display: grid; place-items: center; width: 46px; height: 46px; margin: 6px; border: 1px solid var(--gold); border-radius: 3px; background: rgb(8 8 8 / .85); pointer-events: auto; }
+.up { position: absolute; z-index: 4; top: min(150vh, 100%); bottom: 0; right: 10px; width: 68px; overflow: clip; pointer-events: none; }
+.up a { position: sticky; top: calc(100vh - 74px); top: calc(100dvh - 74px); display: grid; place-items: center; width: 56px; height: 56px; margin: 6px; border: 1px solid var(--gold); border-radius: 3px; background: rgb(8 8 8 / .85); pointer-events: auto; }
+.up a::before { content: ""; width: 44px; height: 44px; background: currentColor; -webkit-mask: url(/assets/redesign/top.svg) 50% / contain no-repeat; mask: url(/assets/redesign/top.svg) 50% / contain no-repeat; }
 .up a:hover { background: var(--gold); color: #14110a; }
 
 @media (max-width: 1080px) {
