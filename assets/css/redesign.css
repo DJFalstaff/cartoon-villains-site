@@ -1,5 +1,5 @@
 /* Cartoon Villains: the look of our adventure cards and character sheet.
-   Black page, silver text, gold signs, one blue for anything you press. */
+   Black page, silver text, gold signs, violet for anything you press. */
 
 /* Tetanus by Divide By Zero (Tom Murphy 7): see fonts/tetanus-readme.txt. One weight, never bold. */
 @font-face { font-family: Tetanus; src: url(/assets/redesign/fonts/tetanus.ttf) format("truetype"); font-display: swap; }
@@ -14,6 +14,9 @@
     --bright: #eef1f4;
     --dim: #9aa0a6;
     --gold: rgb(225 190 95);
+    --accent: var(--gold);
+    --press: #5b3a8c;
+    --press-lit: #7150a6;
     --side: max(5vw, 20px);
     --wide: max(var(--side), calc((100vw - 1240px) / 2));
 }
@@ -25,12 +28,13 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { margin: 0; color: var(--bright); font-family: Tetanus, serif; font-weight: 400; font-synthesis: none; line-height: 1.08; text-wrap: balance; }
 h2 { font-size: clamp(38px, 4.4vw, 60px); }
 p { margin: 0 0 1em; max-width: 60ch; }
-a { color: var(--gold); text-underline-offset: .2em; }
-a:hover { color: #fff; }
+a { color: var(--bright); text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--gold); }
+.red { --accent: #b3202a; } /* New Players: the lipstick on the mirror */
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-.button { display: inline-block; padding: 12px 24px; border-radius: 3px; background: var(--gold); color: #14110a; font-weight: 600; line-height: 1.3; text-decoration: none; text-shadow: none; }
-.button:hover { background: rgb(243 214 133); color: #14110a; }
+.button { display: inline-block; padding: 12px 24px; border-radius: 3px; background: var(--press); color: #f3eefa; font-weight: 600; line-height: 1.3; text-decoration: none; text-shadow: none; }
+.button:hover { background: var(--press-lit); color: #f3eefa; }
 .skip { position: absolute; left: -999px; z-index: 9; padding: 12px; background: #000; }
 .skip:focus { left: 8px; top: 8px; }
 
@@ -105,7 +109,7 @@ h1 { font-size: clamp(40px, 5vw, 72px); }
 .lost .welcome-words p { margin-bottom: 26px; }
 .checklist { max-width: 820px; margin: 0 auto; padding: 70px var(--side) 30px; list-style: none; counter-reset: step; }
 .checklist li { position: relative; counter-increment: step; padding: 0 0 46px 96px; }
-.checklist li::before { content: counter(step); position: absolute; left: 0; top: -.12em; width: 64px; color: var(--gold); font: 400 76px/1 Tetanus, serif; text-align: center; }
+.checklist li::before { content: counter(step); position: absolute; left: 0; top: -.12em; width: 64px; color: var(--accent); font: 400 76px/1 Tetanus, serif; text-align: center; }
 .checklist h2 { margin-bottom: 12px; font-size: clamp(30px, 3vw, 40px); }
 .checklist p { margin-bottom: .7em; }
 .checklist code { padding: 2px 8px; border-radius: 3px; background: #1b1b1b; color: var(--bright); font: 600 1em/1.4 Signika, sans-serif; }
@@ -121,9 +125,9 @@ h1 { font-size: clamp(40px, 5vw, 72px); }
 
 /* back to top: starts a screen and a half down, then stays in the corner; no script */
 .up { position: absolute; z-index: 4; top: min(150vh, 100%); bottom: 0; right: 10px; width: 68px; overflow: clip; pointer-events: none; }
-.up a { position: sticky; top: calc(100vh - 74px); top: calc(100dvh - 74px); display: grid; place-items: center; width: 56px; height: 56px; margin: 6px; border: 1px solid var(--gold); border-radius: 3px; background: rgb(8 8 8 / .85); pointer-events: auto; }
+.up a { position: sticky; top: calc(100vh - 74px); top: calc(100dvh - 74px); display: grid; place-items: center; width: 56px; height: 56px; margin: 6px; border: 1px solid var(--gold); border-radius: 3px; background: rgb(8 8 8 / .85); color: var(--gold); pointer-events: auto; }
 .up a::before { content: ""; width: 44px; height: 44px; background: currentColor; -webkit-mask: url(/assets/redesign/top.svg) 50% / contain no-repeat; mask: url(/assets/redesign/top.svg) 50% / contain no-repeat; }
-.up a:hover { background: var(--gold); color: #14110a; }
+.up a:hover { background: var(--press); color: #f3eefa; }
 
 @media (max-width: 1080px) {
     .games { grid-template-columns: repeat(2, minmax(0, 400px)); justify-content: center; gap: 32px; }
